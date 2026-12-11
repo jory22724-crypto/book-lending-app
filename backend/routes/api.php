@@ -1,8 +1,12 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\BookController;
+use App\Http\Controllers\Api\CategoryController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\OrderController;
+use App\Http\Controllers\Api\OwnerOrderController;
+
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
@@ -15,4 +19,22 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/orders', [OrderController::class, 'store']);
     Route::get('/orders', [OrderController::class, 'index']);
     Route::get('/orders/{order}', [OrderController::class, 'show']);
+});
+
+Route::middleware(['auth:sanctum', 'owner'])->prefix('owner')->group(function () {
+    Route::get('/orders', [OwnerOrderController::class, 'index']);
+    Route::patch('/orders/{order}/status', [OwnerOrderController::class, 'updateStatus']);
+    Route::patch('/orders/{order}/payment', [OwnerOrderController::class, 'updatePayment']);
+    Route::patch('/order-items/{item}/return', [OwnerOrderController::class, 'returnItem']);
+});
+
+Route::get('/categories', [CategoryController::class, 'index']);
+Route::get('/books', [BookController::class, 'index']);
+Route::get('/books/{book}', [BookController::class, 'show']);
+
+// للمالك فقط
+Route::middleware('owner')->group(function () {
+    Route::post('/categories', [CategoryController::class, 'store']);
+    Route::post('/books', [BookController::class, 'store']);
+    Route::put('/books/{book}', [BookController::class, 'update']);
 });
