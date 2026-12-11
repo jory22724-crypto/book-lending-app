@@ -32,7 +32,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/orders/{order}', [OrderController::class, 'show']);
 });
 
-<<<<<<< HEAD
 Route::middleware(['auth:sanctum', 'owner'])->prefix('owner')->group(function () {
     Route::get('/orders', [OwnerOrderController::class, 'index']);
     Route::patch('/orders/{order}/status', [OwnerOrderController::class, 'updateStatus']);
@@ -49,12 +48,10 @@ Route::middleware('owner')->group(function () {
     Route::post('/categories', [CategoryController::class, 'store']);
     // Route::post('/books', [BookController::class, 'store']);
     Route::put('/books/{book}', [BookController::class, 'update']);
-=======
     // للمالك فقط
     Route::middleware('owner')->group(function () {
         Route::post('/categories', [CategoryController::class, 'store']);
         Route::post('/books', [BookController::class, 'store']);
         Route::put('/books/{book}', [BookController::class, 'update']);
     });
->>>>>>> origin/develop
 });
