@@ -9,7 +9,8 @@ use App\Models\Order;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Http\Request;
-
+use App\Models\OrderItem;
+use App\Services\OrderStatusService;
 
 
 
@@ -96,6 +97,53 @@ class OrderController extends Controller
             'message' => 'Order details',
             'data' => $order->load('items.book'),
             'errors' => null,
+        ]);
+    }
+    public function updateStatus(Request $request, Order $order, OrderStatusService $service)
+    {
+        if ($order->user_id !== $request->user()->id) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Forbidden',
+                'data' => null,
+                'errors' => null,
+            ], 403);
+        }
+
+        $data = $request->validate([
+            'status' => 'required|in:received',
+        ]);
+
+        $order = $service->changeStatus($order, $data['status']);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Status updated',
+            'data' => $order->load('items.book'),
+            'errors' => null,
+        ]);
+    }
+
+    public function history(Request $request)
+    {
+        $items = OrderItem::with(['book', 'order'])
+            ->whereHas('order', function ($q) use ($request) {
+                $q->where('user_id', $request->user()->id)
+                    ->whereIn('status', ['sent', 'received']);
+            })
+            ->latest()
+            ->paginate(10);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Borrow history',
+            'data' => $items->items(),
+            'errors' => null,
+            'meta' => [
+                'current_page' => $items->currentPage(),
+                'last_page' => $items->lastPage(),
+                'total' => $items->total(),
+            ],
         ]);
     }
 }
