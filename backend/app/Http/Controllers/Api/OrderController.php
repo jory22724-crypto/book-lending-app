@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Models\User;
+use App\Notifications\NewOrderNotification;
+use Illuminate\Support\Facades\Notification;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreOrderRequest;
 use App\Models\Book;
@@ -53,6 +56,10 @@ class OrderController extends Controller
 
             return $order;
         });
+        Notification::send(
+            User::where('role', 'owner')->get(),
+            new NewOrderNotification($order)
+        );
 
         return response()->json([
             'success' => true,
