@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{base_url}}/api/owner/orders/{{order_id}}/payment"
+method: PATCH
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "payment_status": "paid"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{owner_token}}"
+order: 3000
