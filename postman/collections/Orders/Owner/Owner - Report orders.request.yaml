@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{base_url}}/api/owner/reports/orders?from=2026-12-01&to=2026-12-31"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  from: 2026-12-01
+  to: 2026-12-31
+auth:
+  type: bearer
+  credentials:
+    token: "{{owner_token}}"
+order: 6000
