@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\OwnerOrderController;
 use App\Http\Controllers\Api\ReportController;
-
+use App\Http\Controllers\Api\NotificationController;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
@@ -30,6 +30,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/orders/{order}', [OrderController::class, 'show']);
     Route::patch('/orders/{order}/status', [OrderController::class, 'updateStatus']);
     Route::get('/borrow-history', [OrderController::class, 'history']);
+    Route::get('/notifications', [NotificationController::class, 'index']);
 });
 
 Route::middleware(['auth:sanctum', 'owner'])->prefix('owner')->group(function () {
