@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\FavoriteController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\OwnerOrderController;
+use App\Http\Controllers\Api\ReportController;
 
 
 Route::post('/register', [AuthController::class, 'register']);
@@ -36,7 +37,11 @@ Route::middleware(['auth:sanctum', 'owner'])->prefix('owner')->group(function ()
     Route::patch('/orders/{order}/status', [OwnerOrderController::class, 'updateStatus']);
     Route::patch('/orders/{order}/payment', [OwnerOrderController::class, 'updatePayment']);
     Route::patch('/order-items/{item}/return', [OwnerOrderController::class, 'returnItem']);
+    Route::get('/reports/books', [ReportController::class, 'books']);
+    Route::get('/reports/orders', [ReportController::class, 'orders']);
 });
+
+
 Route::get('/categories', [CategoryController::class, 'index']);
 Route::get('/books', [BookController::class, 'index']);
 Route::get('/books/{book}', [BookController::class, 'show']);
