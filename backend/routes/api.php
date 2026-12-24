@@ -27,6 +27,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/orders', [OrderController::class, 'store']);
     Route::get('/orders', [OrderController::class, 'index']);
     Route::get('/orders/{order}', [OrderController::class, 'show']);
+    Route::patch('/orders/{order}/status', [OrderController::class, 'updateStatus']);
+    Route::get('/borrow-history', [OrderController::class, 'history']);
 });
 
 Route::middleware(['auth:sanctum', 'owner'])->prefix('owner')->group(function () {
