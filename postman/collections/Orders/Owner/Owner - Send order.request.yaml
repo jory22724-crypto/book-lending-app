@@ -1,0 +1,18 @@
+$kind: http-request
+description: Deducts stock once. Sending twice returns 422.
+url: "{{base_url}}/api/owner/orders/{{order_id}}/status"
+method: PATCH
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "status": "sent"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{owner_token}}"
+order: 2000

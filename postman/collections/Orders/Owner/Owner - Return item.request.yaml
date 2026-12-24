@@ -1,0 +1,11 @@
+$kind: http-request
+description: item_id is the order item id, not the order id. Restores stock.
+url: "{{base_url}}/api/owner/order-items/{{item_id}}/return"
+method: PATCH
+headers:
+  Accept: application/json
+auth:
+  type: bearer
+  credentials:
+    token: "{{owner_token}}"
+order: 4000

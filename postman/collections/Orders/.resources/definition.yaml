@@ -1,0 +1,8 @@
+$kind: collection
+description: Orders, stock, reports and notifications API (book lending app).
+variables:
+  base_url: http://127.0.0.1:8000
+  borrower_token: ""
+  owner_token: ""
+  order_id: "1"
+  item_id: "1"
