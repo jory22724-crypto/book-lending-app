@@ -64,7 +64,7 @@ class OrderController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Order created',
-            'data' => $order->load('items.book'),
+            'data' => $order->fresh('items.book'),
             'errors' => null,
         ], 201);
     }
