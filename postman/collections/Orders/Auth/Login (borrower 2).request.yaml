@@ -1,0 +1,17 @@
+$kind: http-request
+description: Copy the token from the response into the collection variable borrower_token.
+url: "{{base_url}}/api/login"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "phone": "0790000000",
+      "password": "12345678"
+    }
+auth:
+  type: noauth
+order: 4000

@@ -1,4 +1,5 @@
 $kind: http-request
+name: Login (borrower)
 description: Copy the token from the response into the collection variable borrower_token.
 url: "{{base_url}}/api/login"
 method: POST
@@ -14,4 +15,4 @@ body:
     }
 auth:
   type: noauth
-order: 2000
+order: 3221

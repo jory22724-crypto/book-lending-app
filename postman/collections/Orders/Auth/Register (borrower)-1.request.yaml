@@ -1,0 +1,20 @@
+$kind: http-request
+name: Register (borrower)
+url: http://127.0.0.1:8000/api/register
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "first_name": "Test",
+      "last_name": "User",
+      "phone": "07856745",
+      "password": "12345678"
+      
+    }
+auth:
+  type: noauth
+order: 1000

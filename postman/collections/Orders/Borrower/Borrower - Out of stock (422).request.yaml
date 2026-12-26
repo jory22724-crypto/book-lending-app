@@ -6,19 +6,14 @@ headers:
   Content-Type: application/json
 body:
   type: json
-  content: |-
+  content: |
     {
       "address": "Amman",
       "payment_method": "cash",
       "items": [
-        {
-          "book_id": 1,
-          "return_date": "2026-12-25"
-        }
-      ]
-    }
+        { "book_id": 2, "return_date": "2027-01-10" }]}
 auth:
   type: bearer
   credentials:
     token: "{{borrower_token}}"
-order: 1000
+order: 2000

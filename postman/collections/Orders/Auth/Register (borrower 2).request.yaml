@@ -8,12 +8,13 @@ body:
   type: json
   content: |-
     {
-      "first_name": "Test",
+      "first_name": "Second",
       "last_name": "User",
-      "phone": "07856745",
-      "password": "12345678"
+      "phone": "079111111111",
+      "password": "12345678",
+      "address":"Amman"
       
     }
 auth:
   type: noauth
-order: 1000
+order: 2000

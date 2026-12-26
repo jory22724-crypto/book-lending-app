@@ -8,4 +8,4 @@ auth:
   type: bearer
   credentials:
     token: "{{borrower_token}}"
-order: 7000
+order: 10000

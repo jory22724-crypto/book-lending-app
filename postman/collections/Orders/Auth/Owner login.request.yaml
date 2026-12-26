@@ -1,5 +1,6 @@
 $kind: http-request
-description: Replace phone and password with the owner account from OwnerSeeder. Copy the token into owner_token.
+description: Replace phone and password with the owner account from OwnerSeeder.
+  Copy the token into owner_token.
 url: "{{base_url}}/api/login"
 method: POST
 headers:
@@ -14,4 +15,4 @@ body:
     }
 auth:
   type: noauth
-order: 3000
+order: 5000
