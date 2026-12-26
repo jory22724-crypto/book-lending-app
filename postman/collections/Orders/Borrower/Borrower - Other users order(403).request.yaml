@@ -1,0 +1,14 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/orders/15
+method: GET
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{borrower2-token}}"
+order: 4000

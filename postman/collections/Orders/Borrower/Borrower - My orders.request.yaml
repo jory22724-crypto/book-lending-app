@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{base_url}}/api/orders"
+method: GET
+headers:
+  Accept: application/json
+auth:
+  type: bearer
+  credentials:
+    token: "{{borrower_token}}"
+order: 5000

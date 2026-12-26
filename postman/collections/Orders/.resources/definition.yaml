@@ -1,0 +1,27 @@
+$kind: collection
+description: Orders, stock, reports and notifications API (book lending app).
+variables:
+  - key: base_url
+    value: http://127.0.0.1:8000
+    disabled: false
+  - key: borrower_token
+    value: ""
+    disabled: false
+  - key: owner_token
+    value: ""
+    disabled: false
+  - key: order_id
+    value: "1"
+    disabled: false
+  - key: item_id
+    value: "1"
+    disabled: false
+  - key: auth_secret_04o6
+    secret: true
+    disabled: false
+  - key: auth_secret_197o
+    secret: true
+    disabled: false
+  - key: borrower2-token
+    value: ""
+    disabled: false

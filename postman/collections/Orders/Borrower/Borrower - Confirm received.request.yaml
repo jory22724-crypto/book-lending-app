@@ -1,0 +1,18 @@
+$kind: http-request
+description: The owner must send the order first (status sent).
+url: "{{base_url}}/api/orders/{{order_id}}/status"
+method: PATCH
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "status": "received"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{borrower_token}}"
+order: 7000

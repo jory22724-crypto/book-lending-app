@@ -1,0 +1,20 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/register
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "first_name": "Second",
+      "last_name": "User",
+      "phone": "079111111111",
+      "password": "12345678",
+      "address":"Amman"
+      
+    }
+auth:
+  type: noauth
+order: 2000

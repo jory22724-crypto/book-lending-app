@@ -1,0 +1,25 @@
+$kind: http-request
+name: Borrower - Create order
+url: http://127.0.0.1:8000/api/orders
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "address": "Amman",
+      "payment_method": "cash",
+      "items": [
+        {
+          "book_id": 1,
+          "return_date": "2026-12-25"
+        }
+      ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{borrower_token}}"
+order: 3448

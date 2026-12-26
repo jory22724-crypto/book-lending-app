@@ -1,0 +1,11 @@
+$kind: http-request
+description: "Expected: 403 (a borrower cannot use owner routes)."
+url: "{{base_url}}/api/owner/orders"
+method: GET
+headers:
+  Accept: application/json
+auth:
+  type: bearer
+  credentials:
+    token: "{{borrower_token}}"
+order: 10000
